@@ -130,7 +130,7 @@ nav .cta{color:var(--red2);font-weight:700}
 .meta{font-size:13px;color:var(--mute);margin-bottom:8px}.proj p{color:var(--mute);margin:10px 0 14px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chips span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .real{position:relative;margin-bottom:28px}.real .win{border-radius:14px;overflow:hidden;box-shadow:0 24px 48px -22px rgba(20,17,19,.5);border:1px solid var(--line);background:#ece8e6}
-.real .win img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.real .win img,.real .win video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .real .ph{position:absolute;right:-10px;bottom:-28px;width:24%;border:5px solid #171719;border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -12px rgba(0,0,0,.55);background:#171719}
 .real .ph img{display:block;width:100%;height:auto}
 .scr{aspect-ratio:16/10;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scr::-webkit-scrollbar{display:none}.scr img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:fill!important}.scr.tall{aspect-ratio:9/19}
@@ -164,7 +164,7 @@ nav .cta{color:var(--red2);font-weight:700}
         <a class="go" href="https://gifta-production.up.railway.app" target="_blank" rel="noopener">Open GIFTA →</a></div>
     </article>
     <article class="proj">
-      <div class="real"><div class="win"><div class="bar"><span></span><span></span><span></span><u>trustline</u></div><img src="tl-desk.jpg" alt="TrustLine landing page" loading="lazy"></div><div class="sm"><img src="tl-audit.jpg" alt="TrustLine header audit screen" loading="lazy"></div></div></div>
+      <div class="real"><div class="win"><div class="bar"><span></span><span></span><span></span><u>trustline</u></div><video class="demo" src="tl-demo.mp4" poster="tl-desk.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: TrustLine scanning github.com and grading its security headers"></video></div><span class="live">● Live demo: scanning a site</span></div></div>
       <div><div class="meta">Security tool · Python</div><h3>TrustLine</h3>
         <p>A security tool that scans any website's HTTP security headers and grades how well it protects visitors, then explains each missing protection in plain English, so owners know what to fix and why it matters.</p>
         <div class="chips"><span>Security scanning</span><span>A–F grading</span><span>Python &amp; Flask</span><span>Deployed on Render</span></div></div>
@@ -398,6 +398,10 @@ document.getElementById('cp').addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(document.getElementById('out').textContent);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select the text above to copy'}
 });
 }
+</script>
+<script>
+// Respect "reduce motion": don't autoplay the demo, let visitors start it themselves.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video.demo').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
 </script>
 </body>
 </html>
