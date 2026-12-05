@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eharia Web Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident local studio, plain talk, no hype
+   IDEA: a storefront makeover card — before vs after
+   PICTURE: drag slider revealing a tired site becoming a sharp one; Idoma red/black stripe as the signature band
+   COLOUR and TYPE: white ground, ink, Idoma red #c3122f in full bands; "Playfair Display" + Comfortaa
+   LAYOUT: hero with slider, work, process, pricing, free-revamp form, about, FAQ */
+:root{color-scheme:light dark;--bg:light-dark(#F7F3ED,#121113);--ink:light-dark(#171719,#F3EEE8);--mute:light-dark(#66615e,#a9a4a0);--line:light-dark(#e4dcd1,#2a2627);--soft:light-dark(#EFE8DE,#1a1718);--red:#7D1425;--acc:#B64A54;--red2:light-dark(#7D1425,#d98a92);--blk:#171719}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Comfortaa,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Comfortaa,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}h3{font-size:21px;font-weight:700}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font:600 16px Comfortaa,sans-serif;background:transparent;color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stripe{height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,var(--blk) 28px 40px,var(--red) 40px 46px,var(--blk) 46px 58px)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 22px "Playfair Display",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:22px;background:repeating-linear-gradient(180deg,var(--red) 0 5px,var(--ink) 5px 7px);display:block}
+nav .links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;font-weight:500;font-size:15px}
+nav .links a{text-decoration:none;padding:10px 2px}nav .links a:hover{color:var(--red2)}
+@media(max-width:600px){nav .links a:not(.cta){display:none}}
+nav .cta{color:var(--red2);font-weight:700}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Eharia</a>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a class="cta" href="#free">Free website check →</a></div>
+</div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
+.hero h1 em{font-style:italic;color:var(--red2)}
+.hero .lede{margin:20px 0 28px}.row{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--mute)}.facts b{display:block;font:800 24px "Playfair Display",sans-serif;color:var(--ink)}
+.ba{position:relative;aspect-ratio:4/3.3;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,17,19,.45);border:1px solid var(--line);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.ba .pane{position:absolute;inset:0;display:flex;flex-direction:column}
+.bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;flex:none}.bar span{width:9px;height:9px;border-radius:50%;background:#c9c3c5}
+.bar u{margin-left:10px;flex:1;height:16px;border-radius:8px;background:rgba(0,0,0,.08);text-decoration:none;font:11px/16px Comfortaa;padding-left:8px;color:#777}
+.old{background:#e9e9e4;color:#333;font-family:"Times New Roman",serif}
+.old .bar{background:#d6d6d0}
+.old .body{padding:14px;display:grid;gap:10px;font-size:13px}
+.old .ttl{font-size:26px;color:#1a3fa8;text-decoration:underline;text-align:center}
+.old .mq{background:#ffff66;border:1px dashed #999;padding:4px;text-align:center;font-size:12px}
+.old .grid{display:grid;grid-template-columns:1fr 2fr;gap:10px}.old .side{background:#c8d3e8;padding:8px;line-height:1.9;color:#1a3fa8;text-decoration:underline}
+.old .side,.old .txt{font-size:12px}.old .img{height:70px;background:repeating-linear-gradient(45deg,#bbb 0 6px,#ccc 6px 12px);display:grid;place-items:center;color:#666;font-size:11px}
+.new{background:#171719;color:#fff;clip-path:inset(0 0 0 var(--x,50%))}
+.new .bar{background:#1f1a1c}.new .bar u{background:rgba(255,255,255,.1);color:#bbb}
+.new .body{flex:1;display:grid;grid-template-rows:auto 1fr auto;padding:16px 20px;gap:12px;background:radial-gradient(120% 80% at 90% 20%,#4a0c18 0,transparent 60%),#171719}
+.new .tn{display:flex;justify-content:space-between;font:700 13px "Playfair Display";align-items:center}.new .tn small{font:500 11px Comfortaa;opacity:.7;display:flex;gap:12px}
+.new .hd{font:800 clamp(22px,3vw,34px)/1.02 "Playfair Display";align-self:center}.new .hd span{color:#e9a0a8}
+.new .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.new .c{height:58px;border-radius:10px;background:linear-gradient(160deg,#7D1425,#3d0812)}.new .c:nth-child(2){background:linear-gradient(160deg,#e8c9a0,#8a5a35)}.new .c:nth-child(3){background:linear-gradient(160deg,#f3ece6,#9d8f86)}
+.new .bk{justify-self:start;background:#fff;color:#141113;border-radius:999px;padding:7px 16px;font:600 12px Comfortaa}
+.handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.handle b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 16px Comfortaa;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.tag{position:absolute;bottom:12px;font:600 11px Comfortaa;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff}.tag.l{left:12px}.tag.r{right:12px;background:var(--red)}
+.stage{background:radial-gradient(90% 70% at 30% 20%,#9a1d33 0,transparent 65%),#4a0c18;border-radius:28px;padding:clamp(18px,3vw,34px);position:relative;overflow:hidden}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,#7D1425 0 28px,#171719 28px 40px,#B64A54 40px 46px,#171719 46px 58px)}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Websites that work <em>as hard as you do</em>.</h1>
+    <p class="lede">I'm Ehi, a Bloomington web developer. Eharia rebuilds small-business websites so they look sharp on a phone, show up on Google, and make it easy to book, order or call. Done in two weeks.</p>
+    <div class="row"><a class="btn red" href="#free">Get a free website check</a><a class="btn" href="#pricing">See pricing</a></div>
+    <div class="facts"><div><b>2 weeks</b>to a full redesign</div><div><b>3 spots</b>at founding-client rates</div><div><b>You own it</b>site, domain, content</div></div>
+  </div>
+  <div>
+    <div class="stage"><div class="ba" id="ba" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <div class="pane old"><div class="bar"><span></span><span></span><span></span><u>yourbusiness.com</u></div>
+        <div class="body"><div class="ttl">Welcome To Our Website!!!</div><div class="mq">★ NOW OPEN SUNDAYS ★ call for hours ★ click here ★</div>
+          <div class="grid"><div class="side">Home<br>About Us<br>Menu (PDF)<br>Contact<br>Links</div><div><div class="img">image loading…</div><p class="txt" style="margin-top:8px">Established 2009. Please call during business hours to place an order or ask about our services.</p></div></div></div></div>
+      <div class="pane new"><div class="bar"><span></span><span></span><span></span><u>yourbusiness.com</u></div>
+        <div class="body"><div class="tn">Your Business<small><span>Menu</span><span>Visit</span><span>Book</span></small></div>
+          <div class="hd">Bloomington's favorite spot, <span>now one tap away.</span></div>
+          <div><div class="cards"><div class="c"></div><div class="c"></div><div class="c"></div></div><div class="bk" style="margin-top:10px">Book / Order now</div></div></div></div>
+      <div class="handle"><b>⇆</b></div><span class="tag l">Before</span><span class="tag r">After</span>
+    </div></div>
+    <p class="cap">Drag to compare. Illustration of a typical revamp, not a real client.</p>
+  </div>
+</div></header>
+<div class="stripe"></div>
+
+<style>
+.fix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
+.fix div{background:var(--bg);padding:24px 22px}.fix b{display:block;font:700 18px "Playfair Display";margin-bottom:6px}.fix p{color:var(--mute);font-size:15px}
+.fix i{display:block;width:28px;height:4px;background:var(--red);margin-bottom:16px}
+@media(max-width:900px){.fix{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.fix{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <h2>What a revamp fixes</h2>
+  <p class="lede" style="margin-top:12px">Most people find you on their phone, decide in a few seconds, and leave if they can't find hours, prices or a way to book.</p>
+  <div class="fix">
+    <div><i></i><b>Built for phones</b><p>Clean layout, fast load, tap-to-call and tap-for-directions buttons.</p></div>
+    <div><i></i><b>Easy to act</b><p>Online booking, ordering, or a contact form that lands in your inbox.</p></div>
+    <div><i></i><b>Found on Google</b><p>Page titles, descriptions and a Google Business Profile check so locals find you.</p></div>
+    <div><i></i><b>Looks like you</b><p>Your photos, colors and voice, so the site matches the business people love in person.</p></div>
+  </div>
+</div></section>
+
+<style>
+#work{background:var(--soft)}
+.proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding:36px 0;border-bottom:1px solid var(--line)}
+.proj:last-child{border-bottom:0}.proj:nth-child(even) .shot{order:2}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 24px 48px -22px rgba(20,17,19,.45);aspect-ratio:16/10;display:flex;flex-direction:column;border:1px solid var(--line)}
+.shot .bar{background:#ece8e6}.shot .in{flex:1;padding:22px;display:grid;align-content:center;gap:10px}
+.s1 .in{background:#f4ede6;color:#3b0d14}.s1 .k{font:600 11px Comfortaa;letter-spacing:.02em;opacity:.7}.s1 .t{font:600 clamp(22px,3vw,32px)/1.05 Georgia,serif}.s1 .p{display:flex;gap:8px;flex-wrap:wrap}.s1 .p span{font:500 11px Comfortaa;border:1px solid #3b0d14;border-radius:999px;padding:4px 10px}.s1 .bt{justify-self:start;background:#5a1420;color:#fff;font:600 12px Comfortaa;border-radius:999px;padding:8px 16px}
+.s2 .in{background:#32070f;color:#fff}.s2 .t{font:800 clamp(22px,3vw,32px) "Playfair Display"}.s2 .l{display:grid;gap:6px}.s2 .l div{background:rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;font:500 12px Comfortaa;display:flex;justify-content:space-between}.s2 .l em{font-style:normal;color:#ff9fae}
+.s3 .in{background:#0f1f2b;color:#e8f1f7}.s3 .t{font:800 clamp(22px,3vw,30px) "Playfair Display"}.s3 .m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.s3 .m div{height:46px;border-radius:8px;background:rgba(255,255,255,.08);border-top:3px solid #4fb3d9}
+.meta{font-size:13px;color:var(--mute);margin-bottom:8px}.proj p{color:var(--mute);margin:10px 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.chips span{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.real{position:relative;margin-bottom:28px}.real .win{border-radius:14px;overflow:hidden;box-shadow:0 24px 48px -22px rgba(20,17,19,.5);border:1px solid var(--line);background:#ece8e6}
+.real .win img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.real .ph{position:absolute;right:-10px;bottom:-28px;width:24%;border:5px solid #171719;border-radius:22px;overflow:hidden;box-shadow:0 18px 36px -12px rgba(0,0,0,.55);background:#171719}
+.real .ph img{display:block;width:100%;height:auto}
+.scr{aspect-ratio:16/10;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scr::-webkit-scrollbar{display:none}.scr img{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:fill!important}.scr.tall{aspect-ratio:9/19}
+.live{position:absolute;left:12px;bottom:12px;font:600 12px Comfortaa,sans-serif;background:rgba(23,23,25,.78);color:#fff;padding:5px 10px;border-radius:999px;pointer-events:none}.live::first-letter{color:#e9a0a8}
+.real .sm{position:absolute;right:-10px;bottom:-28px;width:46%;border-radius:10px;overflow:hidden;border:1px solid #3a3335;box-shadow:0 18px 36px -12px rgba(0,0,0,.55)}.real .sm img{display:block;width:100%}
+@media(max-width:760px){.gstage{aspect-ratio:4/4.6!important}.gph{height:74%!important}.real .ph{right:6px;width:28%}.real .sm{right:6px}}
+.gstage{aspect-ratio:16/10;border-radius:14px;display:flex;justify-content:center;align-items:center;gap:6%;background:radial-gradient(70% 80% at 50% 30%,#fbe9ee 0,#f1d3da 70%);box-shadow:0 24px 48px -22px rgba(20,17,19,.45);overflow:hidden}
+.gstage+.live{bottom:auto;top:12px}
+.gph{height:88%;flex:none;aspect-ratio:9/19;border:5px solid #171719;border-radius:24px;overflow:hidden;background:#171719;box-shadow:0 18px 36px -12px rgba(74,10,22,.45)}.gph .scr{height:100%;aspect-ratio:auto}
+.gcard{display:grid;place-items:center;align-content:center;gap:14px;aspect-ratio:16/10;border-radius:14px;background:radial-gradient(80% 70% at 30% 20%,#5a0f1e 0,transparent 70%),#32070f;color:#fff;text-decoration:none;box-shadow:0 24px 48px -22px rgba(20,17,19,.5);text-align:center;padding:20px}
+.gcard .gl{font:800 clamp(40px,6vw,64px)/1 "Playfair Display",serif}.gcard .gl b{color:#e9a0a8;font-weight:400}.gcard .gt{font:500 15px Comfortaa,sans-serif;opacity:.8}.gcard .gb{margin-top:6px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:10px 20px;font:600 14px Comfortaa,sans-serif}
+.go{color:var(--red2);font-weight:700;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:760px){.proj{grid-template-columns:1fr}.proj:nth-child(even) .shot{order:0}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <h2>Sites I've built</h2>
+  <p class="lede" style="margin-top:12px">Every one designed, coded and launched by me, and live right now. Tap through and try them on your phone.</p>
+  <div>
+    <article class="proj">
+      <div class="real"><div class="win"><div class="bar"><span></span><span></span><span></span><u>ehiffect.hair</u></div><div class="scr" tabindex="0" aria-label="Scrolling preview of ehiffect.hair on desktop"><img src="ehi-desk.jpg" alt="The Ehiffect website, full page on desktop"></div></div><div class="ph"><div class="scr tall" tabindex="0" aria-label="Scrolling preview of ehiffect.hair on a phone"><img src="ehi-mob.jpg" alt="The Ehiffect website, full page on a phone"></div></div><span class="live">● Swipe to scroll</span></div>
+      <div><div class="meta">Local service business · Booking site</div><h3>The Ehiffect</h3>
+        <p>A booking site for a Bloomington hair studio. Clients browse services and add-ons, see prices up front, and request an appointment without a back-and-forth in the DMs. Runs on its own custom domain.</p>
+        <div class="chips"><span>Online booking</span><span>Service menu &amp; pricing</span><span>Custom domain</span><span>Mobile-first</span></div>
+        <a class="go" href="https://ehiffect.hair" target="_blank" rel="noopener">Visit ehiffect.hair →</a></div>
+    </article>
+    <article class="proj">
+      <div class="real"><div class="gstage"><div class="gph"><div class="scr tall" tabindex="0" aria-label="Scrolling preview of the GIFTA app on a phone"><img src="gifta-mob.jpg" alt="GIFTA screens: landing page, wish lists, friends and gift cart"></div></div><div class="gph"><div class="scr tall" data-start="0.55" data-dir="-1" tabindex="0" aria-label="Second scrolling preview of the GIFTA app"><img src="gifta-mob.jpg" alt=""></div></div></div><span class="live">● Swipe to scroll</span></div>
+      <div><div class="meta">Web app · Full stack · Live now</div><h3>GIFTA</h3>
+        <p>A gifting app where people make wish lists, add family and friends, and quietly claim gifts, so nobody doubles up or spoils the surprise. Includes event countdowns, a private gift cart with per-person budgets, and shopping progress. Built in Node with user accounts and a database, deployed on Railway.</p>
+        <div class="chips"><span>User accounts</span><span>Friends &amp; sharing</span><span>Budget tracking</span><span>Node.js</span></div>
+        <a class="go" href="https://gifta-production.up.railway.app" target="_blank" rel="noopener">Open GIFTA →</a></div>
+    </article>
+    <article class="proj">
+      <div class="real"><div class="win"><div class="bar"><span></span><span></span><span></span><u>trustline</u></div><img src="tl-desk.jpg" alt="TrustLine landing page" loading="lazy"></div><div class="sm"><img src="tl-audit.jpg" alt="TrustLine header audit screen" loading="lazy"></div></div></div>
+      <div><div class="meta">Security tool · Python</div><h3>TrustLine</h3>
+        <p>A security tool that scans any website's HTTP security headers and grades how well it protects visitors, then explains each missing protection in plain English, so owners know what to fix and why it matters.</p>
+        <div class="chips"><span>Security scanning</span><span>A–F grading</span><span>Python &amp; Flask</span><span>Deployed on Render</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.sv{border:1px solid var(--line);border-radius:16px;padding:26px 24px;display:grid;gap:12px;align-content:start;background:var(--bg)}
+.sv .ic{width:44px;height:44px;border-radius:12px;background:var(--red);display:grid;place-items:center}.sv .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv p{color:var(--mute);font-size:15px}.sv ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+@media(max-width:860px){.svc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <h2>Beyond websites</h2>
+  <p class="lede" style="margin-top:12px">A good website is the start. Eharia also sets up the tools behind it, so customers can find you, book you and get answers without calling.</p>
+  <div class="svc">
+    <div class="sv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h3>Websites &amp; web apps</h3><p>Sites that look like your business and work on every phone.</p>
+      <ul><li>Website redesigns &amp; new sites</li><li>Booking and service pages</li><li>Custom web apps &amp; customer portals</li><li>Simple dashboards for your numbers</li></ul></div>
+    <div class="sv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg></div><h3>Business automation</h3><p>The repetitive steps, handled automatically.</p>
+      <ul><li>Appointment confirmations &amp; reminders</li><li>Quote and inquiry forms that sort themselves</li><li>New leads collected in one sheet</li><li>Automatic follow-ups</li></ul></div>
+    <div class="sv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg></div><h3>Found on Google</h3><p>Making sure locals can find you, and find the right info.</p>
+      <ul><li>Google Business Profile set up or cleaned up</li><li>Hours, photos and links that match your site</li><li>An easy link for customers to leave reviews</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:0;margin-top:34px;border-top:2px solid var(--ink)}
+.st{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.st .d{font:800 22px "Playfair Display";color:var(--red2);white-space:nowrap}.st b{font:700 18px "Playfair Display";display:block;margin-bottom:4px}.st p{color:var(--mute)}
+@media(max-width:560px){.st{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="process"><div class="wrap">
+  <h2>Two weeks, start to launch</h2>
+  <div class="steps">
+    <div class="st"><div class="d">Day 1</div><div><b>Walkthrough</b><p>A 20-minute chat about your customers, what's not working, and what the site needs to do. I send a written plan the same day.</p></div></div>
+    <div class="st"><div class="d">Days 2–4</div><div><b>Design</b><p>You see the new homepage on your phone before anything is built. Two rounds of changes included.</p></div></div>
+    <div class="st"><div class="d">Days 5–11</div><div><b>Build</b><p>Every page, your photos and copy, booking or ordering, contact forms, Google setup.</p></div></div>
+    <div class="st"><div class="d">Days 12–14</div><div><b>Review &amp; launch</b><p>Final check together, go live on your domain, and a short guide so you can update hours and prices yourself.</p></div></div>
+  </div>
+</div></section>
+
+<style>
+#pricing{background:var(--blk);color:#f4efef}#pricing .lede{color:#b3aaae}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px;align-items:stretch}
+.tier{border:1px solid #33302f;border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;background:#201e1f}
+.tier.hot{background:var(--red);border-color:var(--red)}
+.tier .n{font:700 18px "Playfair Display"}.tier .pr{font:800 clamp(38px,4vw,48px) "Playfair Display";white-space:nowrap}.tier .tm{font-size:14px;opacity:.8}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}.tier li{padding-left:22px;position:relative}.tier li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:currentColor}
+.tier .pill{align-self:flex-start;font:600 12px Comfortaa;background:#fff;color:var(--red);padding:4px 10px;border-radius:999px}
+.tier .was{font-size:15px;opacity:.75}.tier .was s{white-space:nowrap}.tier .fd{font-size:13px;opacity:.85;margin-top:-10px}
+.tier .best{font-size:14px;opacity:.85;border-top:1px solid rgba(255,255,255,.18);padding-top:12px}
+.sub{margin:56px 0 0;font:800 clamp(24px,3vw,32px) "Playfair Display"}
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.cp{border:1px solid #33302f;border-radius:16px;padding:22px 22px;display:grid;gap:10px;align-content:start}
+.cp b{font:700 18px "Playfair Display"}.cp .pr{font:800 32px "Playfair Display";white-space:nowrap}.cp .pr small{font:500 15px Comfortaa;opacity:.7}.cp p{color:#b3aaae;font-size:15px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.terms div{border:1px dashed #45403f;border-radius:16px;padding:18px 22px;font-size:15px;color:#d6cfd2}.terms b{font:700 16px "Playfair Display";color:#fff;display:block;margin-bottom:4px}
+@media(max-width:860px){.tiers,.care{grid-template-columns:1fr}}@media(max-width:600px){.terms{grid-template-columns:1fr}}
+</style>
+<section class="band" id="pricing"><div class="wrap">
+  <h2>Simple, upfront pricing</h2>
+  <p class="lede" style="margin-top:12px">Flat starting prices, with a written quote agreed before any work begins. The first three Bloomington businesses get founding-client rates.</p>
+  <div class="tiers">
+    <div class="tier"><div class="n">Essential</div><div class="was">Standard <s>$850</s></div><div class="pr">$650</div><div class="fd">Founding-client rate · ready in 1 week</div>
+      <ul><li>Custom one-page website</li><li>Mobile-responsive design</li><li>Contact form to your inbox</li><li>Social media links</li><li>Basic Google search setup</li><li>Two rounds of revisions</li></ul>
+      <p class="best">Best for: a simple refresh, or a first website</p></div>
+    <div class="tier hot"><span class="pill">Most popular</span><div class="n">Professional</div><div class="was">Standard <s>$1,500</s></div><div class="pr">$1,100</div><div class="fd">Founding-client rate · ready in 2 weeks</div>
+      <ul><li>Up to 5 custom-designed pages</li><li>Built for phones first</li><li>Connects your existing booking tool, or an inquiry form</li><li>Basic Google search setup</li><li>Google Analytics, so you see who visits</li><li>Three rounds of revisions</li><li>30 days of free fixes after launch</li></ul>
+      <p class="best">Best for: a complete redesign</p></div>
+    <div class="tier"><div class="n">Premium</div><div class="was">Standard <s>$2,500+</s></div><div class="pr">$1,900+</div><div class="fd">Founding-client rate · quoted per project</div>
+      <ul><li>Everything in Professional</li><li>Built-in booking, ordering or quote-request system</li><li>Automatic confirmations &amp; reminders</li><li>Leads sent to a sheet or your phone</li><li>Custom features for how you work</li></ul>
+      <p class="best">Best for: businesses ready to automate</p></div>
+  </div>
+  <p style="font-size:14px;color:#b3aaae;margin-top:14px">Online stores, full copywriting and complex integrations are quoted separately. Domain and hosting are billed to you at cost, usually $0–20 a month.</p>
+
+  <h3 class="sub">Care plans, after launch</h3>
+  <div class="care">
+    <div class="cp"><b>Essential Care</b><div class="pr">$79<small>/month</small></div><p style="color:#fff;font-weight:600">Keeps your site running.</p><p>Uptime monitoring, security and software updates, and one small edit a month.</p></div>
+    <div class="cp"><b>Growth Care</b><div class="pr">$149<small>/month</small></div><p style="color:#fff;font-weight:600">Keeps your site up to date.</p><p>Everything in Essential, up to 2 hours of updates, and a monthly performance check.</p></div>
+    <div class="cp"><b>Premium Care</b><div class="pr">$249<small>/month</small></div><p style="color:#fff;font-weight:600">Ongoing digital support.</p><p>Up to 4 hours of support, priority requests, seasonal promo updates, and automation monitoring.</p></div>
+  </div>
+  <p style="font-size:14px;color:#b3aaae;margin-top:14px">Replies within one business day (same day on Premium). Unused hours don't roll over. Care covers upkeep and small edits; redesigns and new features are quoted separately. Cancel anytime.</p>
+  <div class="terms">
+    <div><b>Option A · 50 / 50</b>50% deposit to start, 50% at launch.</div>
+    <div><b>Option B · 3 payments</b>Split into three installments, with the last one due before launch.</div>
+  </div>
+</div></section>
+
+<style>
+.free{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.human{margin-top:26px;padding:16px 18px;border-left:3px solid var(--red);background:var(--soft);border-radius:0 12px 12px 0;color:var(--mute)}.human b{color:var(--ink)}
+.contact{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.contact span{color:var(--mute)}.contact a{color:var(--red2);font-weight:700;overflow-wrap:anywhere}
+.free .deal{display:grid;gap:14px;margin-top:22px}.free .deal div{display:flex;gap:12px;align-items:flex-start}.free .deal b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 14px Comfortaa}
+form{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,textarea,select{font:16px Comfortaa,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.done{display:none;background:var(--bg);border:2px solid var(--red);border-radius:14px;padding:18px;gap:12px}.done.on{display:grid}
+.done pre{white-space:pre-wrap;font:14px/1.5 Comfortaa;background:var(--soft);padding:12px;border-radius:10px;margin:0}
+.err{color:var(--red2);font-size:14px;min-height:1em}
+@media(max-width:820px){.free{grid-template-columns:1fr}}@media(max-width:480px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="free"><div class="wrap free">
+  <div>
+    <h2>Start with a free website check</h2>
+    <p class="lede" style="margin-top:14px">In about 10 minutes, I'll look at your site on a phone and on Google, and tell you the three changes that would bring in the most customers. No cost, no obligation.</p>
+    <h3 style="margin-top:30px">Founding Client Program · 3 spots</h3>
+    <p class="lede" style="margin-top:8px">The first three Bloomington businesses that sign on get founding rates, about 25% off every package. In return, I ask for:</p>
+    <div class="deal">
+      <div><b>1</b><p>An <strong>honest review</strong> once your site is live</p></div>
+      <div><b>2</b><p>Permission to <strong>feature your site</strong> here, with before-and-after screenshots</p></div>
+      <div><b>3</b><p>A short <strong>case study</strong> of what changed for your business</p></div>
+    </div>
+    <div class="human"><b>Made by a real person.</b> I plan, design and build every site myself, then check every page by hand. You work directly with me in Bloomington, not an automated website generator or a template farm.</div>
+    <div class="contact"><span>Rather just email?</span><a href="mailto:ehivoltk@gmail.com?subject=Free%20website%20check">ehivoltk@gmail.com</a></div>
+  </div>
+  <form id="f" novalidate>
+    <div class="two"><label>Business name<input id="biz" required autocomplete="organization"></label><label>Your name<input id="nm" required autocomplete="name"></label></div>
+    <div class="two"><label>Your email<input id="ct" type="email" required autocomplete="email" placeholder="you@business.com"></label><label>Business website <span style="font-weight:400;color:var(--mute)">(optional)</span><input id="url" placeholder="Leave blank and I'll find it"></label></div>
+    <label>What kind of business?<select id="kind"><option>Restaurant / café</option><option>Salon / barber / beauty</option><option>Shop / boutique</option><option>Fitness / wellness</option><option>Service (cleaning, repair, etc.)</option><option>Other</option></select></label>
+    <label>What bugs you most about your site right now?<textarea id="msg" placeholder="Hard to update, looks dated, no online booking…"></textarea></label>
+    <p style="font-size:13px;color:var(--mute)">Privacy: your details are only used to reply to you about your website. They're never sold or shared.</p>
+    <p class="err" id="er"></p>
+    <label class="ck" style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="fnd" style="width:22px;min-height:22px;height:22px;flex:none" checked>I'm interested in a founding-client spot</label>
+    <button class="btn red" type="submit">Request my free website check</button>
+    <div class="done" id="dn" aria-live="polite">
+      <b>Last step: tap “Email it” to send this to me.</b><span style="font-size:14px;color:var(--mute)">I'll review your site and email you 3 specific fixes within 2 business days.</span>
+      <pre id="out"></pre>
+      <div class="row"><button class="btn red" type="button" id="cp">Copy message</button><a class="btn" id="sms">Text it</a><a class="btn" id="em">Email it</a></div>
+      <p style="font-size:14px;color:var(--mute)" id="ci"></p>
+    </div>
+  </form>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,56px);align-items:center}
+.mark{aspect-ratio:1;max-width:360px;border-radius:20px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--blk) 34px 48px,var(--red) 48px 56px,var(--blk) 56px 70px);display:grid;place-items:center;box-shadow:0 30px 60px -24px rgba(20,17,19,.5)}
+.mark span{background:var(--bg);color:var(--ink);font:800 clamp(30px,4vw,44px) "Playfair Display";padding:14px 26px;border-radius:12px}
+.about ul{padding-left:18px;color:var(--mute);margin:16px 0 0;display:grid;gap:6px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.mark{max-width:240px}}
+</style>
+<section class="band"><div class="wrap about">
+  <div class="mark"><span>Eharia</span></div>
+  <div>
+    <h2>Hi, I'm Ehi</h2>
+    <p class="lede" style="margin-top:14px">I study Informatics at IU's Luddy School, with minors in Security and Business, and I run my own businesses here in Bloomington, so I know what a small owner actually needs from a website: more customers and less time on the phone. Eharia takes its name from my Idoma heritage.</p>
+    <ul><li>Local and reachable. I'll meet you in person.</li><li>Security-minded builds, from a Security minor and WiCyS officer at IU</li><li>Plain-English updates, no tech jargon</li></ul>
+  </div>
+</div></section>
+
+<style>
+#faq{background:var(--soft)}details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font:700 18px "Playfair Display";padding:14px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--red2)}details[open] summary::after{content:"–"}details p{color:var(--mute);padding-bottom:14px;max-width:70ch}
+</style>
+<section class="band" id="faq"><div class="wrap" style="max-width:860px">
+  <h2 style="margin-bottom:18px">Questions owners ask</h2>
+  <details><summary>Do I own the website?</summary><p>Yes. Most sites are built and handed off in your own accounts: your domain, your hosting, your content. After launch you only pay for your domain (usually $10–20 a year), and the site is fully yours. Prefer not to deal with any of it? Choose a Care plan and Eharia hosts and maintains it for you, while your domain and content stay yours.</p></details>
+  <details><summary>What happens if I cancel my Care plan?</summary><p>Your domain and content stay yours. I move the site into your own accounts (or hand over its files) within 5 business days, and you pay hosting and domain directly from then on. Sites with advanced features like logins or booking systems may need a paid hosting plan of their own, and I'll tell you exactly what that costs before you sign.</p></details>
+  <details><summary>Is my website just made by AI?</summary><p>No. I plan, design and build every site myself, write the content with you, and check every page by hand before launch. I use modern tools to work faster, which keeps prices fair, but every decision is made by a real person who knows your business. You talk to me, not a bot.</p></details>
+  <details><summary>Will I be first on Google?</summary><p>No one can honestly promise that. Every site includes the basics: page titles and descriptions, a sitemap submitted to Google, a fast mobile site, and a check of your Google Business Profile so your hours, photos and link are right. That makes you much easier to find, but rankings depend on many things outside the website.</p></details>
+  <details><summary>I don't have a website yet. Can you still help?</summary><p>Yes. Essential or Professional works as a first website too, same price and timeline.</p></details>
+  <details><summary>What do you need from me?</summary><p>A 20-minute walkthrough, your logo and photos if you have them, and quick replies when I send the design. I write the copy with you.</p></details>
+  <details><summary>Can I make changes myself later?</summary><p>Yes. You get a short guide for updating hours, prices and photos, or a Care plan (from $79/month) handles it for you.</p></details>
+  <details><summary>How do payments work?</summary><p>Either 50% to start and 50% at launch, or three installments with the last one due before launch. Everything is in a written quote first.</p></details>
+  <details><summary>What's the catch with the free check?</summary><p>None. You get three specific fixes whether or not you hire me. If you'd like me to do them, founding rates apply while spots last.</p></details>
+</div></section>
+
+<style>
+footer{background:var(--blk);color:#f4efef}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo i{background:repeating-linear-gradient(180deg,var(--red) 0 5px,#f4efef 5px 7px)}footer p{color:#b3aaae;font-size:14px}
+</style>
+<footer class="band" style="padding-block:36px"><div class="wrap">
+  <div><a class="logo" href="#top"><i></i>Eharia</a><p style="margin-top:6px">Websites for Bloomington small businesses</p></div>
+  <p id="fc"></p>
+</div></footer>
+
+<script>
+{
+const ME={name:'Ehi',email:'ehivoltk@gmail.com',phone:''}; // fill in before sharing
+const ba=document.getElementById('ba');
+const set=p=>{p=Math.max(4,Math.min(96,p));ba.style.setProperty('--x',p+'%');ba.querySelector('.new').style.setProperty('--x',p+'%');ba.setAttribute('aria-valuenow',Math.round(p))};
+let drag=false;
+const mv=e=>{const r=ba.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)};
+ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);mv(e)});
+ba.addEventListener('pointermove',e=>{if(drag)mv(e)});
+ba.addEventListener('pointerup',()=>drag=false);ba.addEventListener('pointercancel',()=>drag=false);
+ba.addEventListener('keydown',e=>{const v=+ba.getAttribute('aria-valuenow');if(e.key==='ArrowLeft'){set(v-5);e.preventDefault()}if(e.key==='ArrowRight'){set(v+5);e.preventDefault()}});
+set(50);
+
+
+for(const sc of document.querySelectorAll('.scr')){
+  let pause=0,dir=+(sc.dataset.dir||1),pos=0,last=0,seen=false,init=false;
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe(sc);
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hold=()=>{pause=performance.now()+4000;pos=sc.scrollTop};
+  ['pointerdown','wheel','touchstart','keydown'].forEach(ev=>sc.addEventListener(ev,hold,{passive:true}));
+  const tick=t=>{
+    const dt=last?Math.min(t-last,50):16;last=t;
+    if(!init&&sc.dataset.start&&sc.querySelector('img').complete&&sc.scrollHeight>sc.clientHeight*2){pos=(sc.scrollHeight-sc.clientHeight)*+sc.dataset.start;sc.scrollTop=pos;init=true}
+    if(!still&&seen&&t>pause){
+      const max=sc.scrollHeight-sc.clientHeight;
+      if(max>0){
+        pos+=dir*dt*(sc.classList.contains('tall')?0.055:0.045);
+        if(pos>=max){pos=max;dir=-1;pause=t+1800}else if(pos<=0){pos=0;dir=1;pause=t+1800}
+        sc.scrollTop=pos;
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const contactLine=[ME.phone&&('Text '+ME.phone),ME.email&&('Email '+ME.email)].filter(Boolean).join(' · ');
+document.getElementById('fc').textContent=contactLine||'Bloomington, Indiana';
+const f=document.getElementById('f'),v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const er=document.getElementById('er');
+  if(!v('biz')||!v('nm')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('ct'))){er.textContent='Please add your business name, your name, and a valid email so I can send your results.';return}
+  er.textContent='';
+  const txt=`Hi Ehi! I'd like a free website check.${document.getElementById('fnd').checked?' I\'m also interested in a founding-client spot.':''}\n\nBusiness: ${v('biz')} (${v('kind')})\nName: ${v('nm')}\nContact: ${v('ct')}\nCurrent site: ${v('url')||'none yet'}\nWhat bugs me: ${v('msg')||'—'}`;
+  document.getElementById('out').textContent=txt;
+  const sms=document.getElementById('sms'),em=document.getElementById('em');
+  if(ME.phone){sms.href='sms:'+ME.phone.replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(txt);sms.style.display=''}else sms.style.display='none';
+  if(ME.email){em.href='mailto:'+ME.email+'?subject='+encodeURIComponent('Free website check: '+v('biz'))+'&body='+encodeURIComponent(txt);em.style.display=''}else em.style.display='none';
+  document.getElementById('ci').textContent=contactLine?('If the buttons don\'t open, copy the message and send it to: '+contactLine):'';
+  const dn=document.getElementById('dn');dn.classList.add('on');dn.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+document.getElementById('cp').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(document.getElementById('out').textContent);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select the text above to copy'}
+});
+}
+</script>
+</body>
+</html>
