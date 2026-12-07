@@ -268,7 +268,7 @@ label{display:grid;gap:6px;font-weight:600;font-size:14px}
 input,textarea,select{font:16px Comfortaa,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:96px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .done{display:none;background:var(--bg);border:2px solid var(--red);border-radius:14px;padding:18px;gap:12px}.done.on{display:grid}
-.done pre{white-space:pre-wrap;font:14px/1.5 Comfortaa;background:var(--soft);padding:12px;border-radius:10px;margin:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{color:var(--red2);font-size:14px;min-height:1em}
 @media(max-width:820px){.free{grid-template-columns:1fr}}@media(max-width:480px){.two{grid-template-columns:1fr}}
 </style>
@@ -294,12 +294,10 @@ textarea{min-height:96px;resize:vertical}.two{display:grid;grid-template-columns
     <p style="font-size:13px;color:var(--mute)">Privacy: your details are only used to reply to you about your website. They're never sold or shared.</p>
     <p class="err" id="er"></p>
     <label class="ck" style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="fnd" style="width:22px;min-height:22px;height:22px;flex:none" checked>I'm interested in a founding-client spot</label>
-    <button class="btn red" type="submit">Request my free website check</button>
-    <div class="done" id="dn" aria-live="polite">
-      <b>Last step: tap “Email it” to send this to me.</b><span style="font-size:14px;color:var(--mute)">I'll review your site and email you 3 specific fixes within 2 business days.</span>
-      <pre id="out"></pre>
-      <div class="row"><button class="btn red" type="button" id="cp">Copy message</button><a class="btn" id="sms">Text it</a><a class="btn" id="em">Email it</a></div>
-      <p style="font-size:14px;color:var(--mute)" id="ci"></p>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+    <button class="btn red" type="submit" id="sb">Request my free website check</button>
+    <div class="done" id="dn" role="status" aria-live="polite">
+      <b>Thanks! I'll email you within 2 business days.</b>
     </div>
   </form>
 </div></section>
@@ -384,21 +382,33 @@ for(const sc of document.querySelectorAll('.scr')){
 const contactLine=[ME.phone&&('Text '+ME.phone),ME.email&&('Email '+ME.email)].filter(Boolean).join(' · ');
 document.getElementById('fc').textContent=contactLine||'Bloomington, Indiana';
 const f=document.getElementById('f'),v=id=>document.getElementById(id).value.trim();
-f.addEventListener('submit',e=>{
+// Google Apps Script Web App URL (ends in /exec). Paste it between the quotes.
+const FORM_URL='PASTE_APPS_SCRIPT_URL_HERE';
+f.addEventListener('submit',async e=>{
   e.preventDefault();
-  const er=document.getElementById('er');
+  const er=document.getElementById('er'),sb=document.getElementById('sb'),dn=document.getElementById('dn');
   if(!v('biz')||!v('nm')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('ct'))){er.textContent='Please add your business name, your name, and a valid email so I can send your results.';return}
-  er.textContent='';
-  const txt=`Hi Ehi! I'd like a free website check.${document.getElementById('fnd').checked?' I\'m also interested in a founding-client spot.':''}\n\nBusiness: ${v('biz')} (${v('kind')})\nName: ${v('nm')}\nContact: ${v('ct')}\nCurrent site: ${v('url')||'none yet'}\nWhat bugs me: ${v('msg')||'—'}`;
-  document.getElementById('out').textContent=txt;
-  const sms=document.getElementById('sms'),em=document.getElementById('em');
-  if(ME.phone){sms.href='sms:'+ME.phone.replace(/[^\d+]/g,'')+'?&body='+encodeURIComponent(txt);sms.style.display=''}else sms.style.display='none';
-  if(ME.email){em.href='mailto:'+ME.email+'?subject='+encodeURIComponent('Free website check: '+v('biz'))+'&body='+encodeURIComponent(txt);em.style.display=''}else em.style.display='none';
-  document.getElementById('ci').textContent=contactLine?('If the buttons don\'t open, copy the message and send it to: '+contactLine):'';
-  const dn=document.getElementById('dn');dn.classList.add('on');dn.scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-document.getElementById('cp').addEventListener('click',async e=>{
-  try{await navigator.clipboard.writeText(document.getElementById('out').textContent);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select the text above to copy'}
+  er.textContent='';sb.disabled=true;sb.textContent='Sending…';
+  const data=new URLSearchParams({business:v('biz'),name:v('nm'),email:v('ct'),website:v('url'),type:v('kind'),bugs:v('msg'),founding:document.getElementById('fnd').checked?'Yes':'No',company_site:v('hp')});
+  try{
+    let ok;
+    if(FORM_URL.startsWith('https://script.google.com/')){
+      // Plain form-encoded POST (no custom headers) so the browser skips the CORS preflight Apps Script can't answer.
+      const j=await (await fetch(FORM_URL,{method:'POST',body:data})).json();ok=j.ok;
+    }else{
+      // TEMPORARY until the Google Sheet is set up: FormSubmit emails each request to ME.email.
+      data.set('_subject','New free check request: '+v('biz'));data.set('_template','table');data.set('_honey',v('hp'));
+      const j=await (await fetch('https://formsubmit.co/ajax/'+ME.email,{method:'POST',headers:{Accept:'application/json'},body:data})).json();
+      ok=j.success===true||j.success==='true';
+    }
+    if(!ok)throw new Error('Not saved');
+    f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+    sb.textContent='Request sent ✓';
+    dn.classList.add('on');dn.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(_){
+    sb.disabled=false;sb.textContent='Request my free website check';
+    er.innerHTML='Sorry, something went wrong sending your request. Please try again, or email me directly at <a href="mailto:'+ME.email+'?subject=Free%20website%20check" style="color:inherit;font-weight:700">'+ME.email+'</a>.';
+  }
 });
 }
 </script>
