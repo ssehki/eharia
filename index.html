@@ -382,8 +382,8 @@ for(const sc of document.querySelectorAll('.scr')){
 const contactLine=[ME.phone&&('Text '+ME.phone),ME.email&&('Email '+ME.email)].filter(Boolean).join(' · ');
 document.getElementById('fc').textContent=contactLine||'Bloomington, Indiana';
 const f=document.getElementById('f'),v=id=>document.getElementById(id).value.trim();
-// Google Apps Script Web App URL (ends in /exec). Paste it between the quotes.
-const FORM_URL='PASTE_APPS_SCRIPT_URL_HERE';
+// Formspree endpoint: each request is emailed to me and saved in my Formspree dashboard.
+const FORM_URL='https://formspree.io/f/mbgyloqa';
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const er=document.getElementById('er'),sb=document.getElementById('sb'),dn=document.getElementById('dn');
@@ -391,16 +391,9 @@ f.addEventListener('submit',async e=>{
   er.textContent='';sb.disabled=true;sb.textContent='Sending…';
   const data=new URLSearchParams({business:v('biz'),name:v('nm'),email:v('ct'),website:v('url'),type:v('kind'),bugs:v('msg'),founding:document.getElementById('fnd').checked?'Yes':'No',company_site:v('hp')});
   try{
-    let ok;
-    if(FORM_URL.startsWith('https://script.google.com/')){
-      // Plain form-encoded POST (no custom headers) so the browser skips the CORS preflight Apps Script can't answer.
-      const j=await (await fetch(FORM_URL,{method:'POST',body:data})).json();ok=j.ok;
-    }else{
-      // TEMPORARY until the Google Sheet is set up: FormSubmit emails each request to ME.email.
-      data.set('_subject','New free check request: '+v('biz'));data.set('_template','table');data.set('_honey',v('hp'));
-      const j=await (await fetch('https://formsubmit.co/ajax/'+ME.email,{method:'POST',headers:{Accept:'application/json'},body:data})).json();
-      ok=j.success===true||j.success==='true';
-    }
+    const payload={business:v('biz'),name:v('nm'),email:v('ct'),website:v('url')||'(none given)',type:v('kind'),bugs:v('msg')||'—',founding:document.getElementById('fnd').checked?'Yes':'No',source:'website',_subject:'New free check request: '+v('biz'),_gotcha:v('hp')};
+    const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
+    const ok=r.ok;
     if(!ok)throw new Error('Not saved');
     f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
     sb.textContent='Request sent ✓';
