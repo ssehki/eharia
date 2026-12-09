@@ -369,6 +369,21 @@ footer .logo i{background:repeating-linear-gradient(180deg,var(--red) 0 5px,#f4e
 </div></footer>
 
 <script>
+// Eharia HQ: your Railway app's address (no trailing slash). Replace after deploying.
+const HQ='https://YOUR-APP.up.railway.app';
+const HQ_ON=!HQ.includes('YOUR-APP');
+// Count one visit per browser tab session. Stores no personal data: page path, the referring site's name, and ?from= only.
+(()=>{try{
+  const from=(new URLSearchParams(location.search).get('from')||'').toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40);
+  let ref='';try{const r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname)ref=r}catch(_){}
+  if(from)sessionStorage.setItem('eh_from',from);
+  if(ref&&!sessionStorage.getItem('eh_ref'))sessionStorage.setItem('eh_ref',ref);
+  if(!HQ_ON)return;
+  const key='v:'+from;if(sessionStorage.getItem('eh_seen')===key)return;sessionStorage.setItem('eh_seen',key);
+  fetch(HQ+'/api/visit',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({page:location.pathname,referrer:ref,from})}).catch(()=>{});
+}catch(_){}})();
+</script>
+<script>
 {
 const ME={name:'Ehi',email:'ehivoltk@gmail.com',phone:''}; // fill in before sharing
 const ba=document.getElementById('ba');
@@ -414,8 +429,12 @@ f.addEventListener('submit',async e=>{
   if(!v('biz')||!v('nm')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('ct'))){er.textContent='Please add your business name, your name, and a valid email so I can send your results.';return}
   er.textContent='';sb.disabled=true;sb.textContent='Sending…';
   const data=new URLSearchParams({business:v('biz'),name:v('nm'),email:v('ct'),website:v('url'),type:v('kind'),bugs:v('msg'),founding:document.getElementById('fnd').checked?'Yes':'No',company_site:v('hp')});
+  // Where they came from (?from=poster, a referring site, or direct). Also saved to Eharia HQ; if HQ is down, Formspree still gets it.
+  const ss=k=>{try{return sessionStorage.getItem(k)||''}catch(_){return ''}};
+  const src=ss('eh_from')||ss('eh_ref')||'direct';
+  if(HQ_ON)fetch(HQ+'/api/leads',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({business:v('biz'),name:v('nm'),email:v('ct'),website:v('url'),type:v('kind'),bugs:v('msg'),founding:document.getElementById('fnd').checked,source:src,hp:v('hp')})}).catch(()=>{});
   try{
-    const payload={business:v('biz'),name:v('nm'),email:v('ct'),website:v('url')||'(none given)',type:v('kind'),bugs:v('msg')||'—',founding:document.getElementById('fnd').checked?'Yes':'No',source:'website',_subject:'New free check request: '+v('biz'),_gotcha:v('hp')};
+    const payload={business:v('biz'),name:v('nm'),email:v('ct'),website:v('url')||'(none given)',type:v('kind'),bugs:v('msg')||'—',founding:document.getElementById('fnd').checked?'Yes':'No',source:src,_subject:'New free check request: '+v('biz'),_gotcha:v('hp')};
     const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
     const ok=r.ok;
     if(!ok)throw new Error('Not saved');
