@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Eharia Web Studio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F7F3ED">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eharia">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -451,6 +457,10 @@ f.addEventListener('submit',async e=>{
 <script>
 // Respect "reduce motion": don't autoplay the demo, let visitors start it themselves.
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video.demo').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });
+</script>
+<script>
+// Lets phones add the site to the home screen. The worker caches nothing.
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: '/eharia/' }).catch(() => {});
 </script>
 </body>
 </html>
