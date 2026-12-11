@@ -59,7 +59,7 @@ nav .cta{color:var(--red2);font-weight:700}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>Eharia</a>
-  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a class="cta" href="#free">Free website check →</a></div>
+  <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a class="cta" href="#check">Check your site free →</a></div>
 </div></nav>
 
 <style>
@@ -99,8 +99,9 @@ nav .cta{color:var(--red2);font-weight:700}
   <div>
     <h1>Websites that work <em>as hard as you do</em>.</h1>
     <p class="lede">I'm Ehi, a Bloomington web developer. You run your business, and I handle your website: design, setup and every update after. It takes about an hour of your time, total. Live in two weeks.</p>
-    <div class="row"><a class="btn red" href="#free">Get a free website check</a><a class="btn" href="#pricing">See pricing</a></div>
-    <div class="facts"><div><b>~1 hour</b>of your time, total</div><div><b>Just ask</b>send a change, live in a day</div><div><b>2 weeks</b>to launch</div></div>
+    <div class="row"><a class="btn red" href="#check">Check my website free</a><a class="btn" href="#free">Get a free mockup</a></div>
+    <div class="facts"><div><b>~1 hour</b>of your time, total</div><div><b>Just ask</b>send a change, live in a day</div><div><b>14 days</b>to launch, guaranteed</div></div>
+    <p class="promise">Live in 14 days or your first month of Care is free. See your new homepage before you pay anything.</p>
   </div>
   <div>
     <div class="stage"><div class="ba" id="ba" role="slider" tabindex="0" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
@@ -117,6 +118,41 @@ nav .cta{color:var(--red2);font-weight:700}
   </div>
 </div></header>
 <div class="stripe"></div>
+
+<style>
+.promise{margin-top:14px;font-size:14px;color:var(--mute);border-left:3px solid #2f7a4f;padding-left:12px}
+#check{background:var(--soft)}
+.ck-form{display:flex;gap:10px;margin-top:22px;max-width:640px;background:none;border:0;padding:0}
+.ck-form input{flex:1;min-width:0}
+.ck-form .btn{flex:none}
+.ck-out{display:none;margin-top:26px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);max-width:760px}
+.ck-out.on{display:block}
+.ck-out{scroll-margin-top:90px}
+.ck-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ck-score{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ck-score span{width:74px;height:74px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:800 28px "Playfair Display";line-height:1}
+.ck-score small{display:block;font:500 11px Comfortaa;color:var(--mute)}
+.ck-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.ck-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.ck-list i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px Comfortaa;font-style:normal;color:#fff;background:#2f7a4f;margin-top:2px}
+.ck-list li.bad i{background:var(--red)}.ck-list li.unk i{background:#8a8580}
+.ck-list b{display:block}.ck-list p{color:var(--mute);font-size:15px;margin:2px 0 0}
+.ck-cta{margin-top:22px;padding:18px;border-radius:14px;background:var(--red);color:#fff;display:grid;gap:10px}
+.ck-cta .btn{background:#fff;color:var(--red);border-color:#fff;justify-self:start}
+.ck-note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:520px){.ck-form{flex-direction:column}}
+</style>
+<section class="band" id="check"><div class="wrap">
+  <h2>How is your website doing?</h2>
+  <p class="lede" style="margin-top:12px">Type in your address for a free check in about 20 seconds: phones, speed, Google, booking and security. No email needed.</p>
+  <form class="ck-form" id="ckf" novalidate>
+    <label class="hp" aria-hidden="true">Leave this empty<input id="ckhp" tabindex="-1" autocomplete="off"></label>
+    <input id="cku" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" aria-label="Your website address">
+    <button class="btn red" type="submit" id="ckb">Check my site</button>
+  </form>
+  <p class="err" id="cke" style="margin-top:8px"></p>
+  <div class="ck-out" id="cko" aria-live="polite"></div>
+</div></section>
 
 <style>
 .fix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
@@ -245,7 +281,8 @@ nav .cta{color:var(--red2);font-weight:700}
   <p class="lede" style="margin-top:12px">You're busy running a business. I handle the photos, writing, setup and launch, and you just say yes or no along the way.</p>
   <div class="steps">
     <div class="st"><div class="d">Day 1</div><div><b>Walkthrough</b><p>A 20-minute chat about your customers, what's not working, and what the site needs to do. I send a written plan the same day.</p></div></div>
-    <div class="st"><div class="d">Days 2–4</div><div><b>Design</b><p>You see the new homepage on your phone before anything is built. Two rounds of changes included.</p></div></div>
+    <div class="st"><div class="d">Within 48 hours</div><div><b>Free homepage mockup</b><p>You see your new homepage on your phone before you pay anything. Love it and we keep going. Don't, and you owe nothing.</p></div></div>
+    <div class="st"><div class="d">Days 3–4</div><div><b>Design</b><p>We fine-tune the look together. Two rounds of changes included.</p></div></div>
     <div class="st"><div class="d">Days 5–11</div><div><b>Build</b><p>Every page, your photos and copy, booking or ordering, contact forms, Google setup.</p></div></div>
     <div class="st"><div class="d">Days 12–14</div><div><b>Review &amp; launch</b><p>Final check together, go live on your domain, and a short guide so you can update hours and prices yourself.</p></div></div>
   </div>
@@ -293,7 +330,7 @@ nav .cta{color:var(--red2);font-weight:700}
   </div>
   <p style="font-size:14px;color:#b3aaae;margin-top:14px">Text or email your changes. Most small edits are live within one business day (same day on Premium). If something I built breaks, I fix it free on any Care plan. Unused hours don't roll over. Care covers upkeep and small edits; redesigns and new features are quoted separately. Cancel anytime.</p>
   <div class="terms">
-    <div><b>Option A · 50 / 50</b>50% to start. The other 50% only when you've approved the finished site.</div>
+    <div><b>Option A · 50 / 50</b>50% once you love your mockup. The other 50% only when you've approved the finished site.</div>
     <div><b>Option B · 3 payments</b>Split into three installments, with the last one due before launch.</div>
   </div>
 </div></section>
@@ -314,8 +351,8 @@ textarea{min-height:96px;resize:vertical}.two{display:grid;grid-template-columns
 </style>
 <section class="band" id="free"><div class="wrap free">
   <div>
-    <h2>Start with a free website check</h2>
-    <p class="lede" style="margin-top:14px">In about 10 minutes, I'll look at your site on a phone and on Google, and tell you the three changes that would bring in the most customers. No cost, no obligation.</p>
+    <h2>See your new homepage before you pay</h2>
+    <p class="lede" style="margin-top:14px">Tell me about your business. After a quick chat, I'll design your new homepage and send it to your phone within 48 hours. If you love it, we build the rest. If not, you owe nothing.</p>
     <h3 style="margin-top:30px">Founding Client Program · 3 spots</h3>
     <p class="lede" style="margin-top:8px">The first three Bloomington businesses that sign on get founding rates, about 25% off every package. In return, I ask for:</p>
     <div class="deal">
@@ -336,9 +373,9 @@ textarea{min-height:96px;resize:vertical}.two{display:grid;grid-template-columns
     <p class="err" id="er"></p>
     <label class="ck" style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" id="fnd" style="width:22px;min-height:22px;height:22px;flex:none" checked>I'm interested in a founding-client spot</label>
     <div class="hp" aria-hidden="true"><label>Leave this empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
-    <button class="btn red" type="submit" id="sb">Request my free website check</button>
+    <button class="btn red" type="submit" id="sb">Get my free mockup</button>
     <div class="done" id="dn" role="status" aria-live="polite">
-      <b>Thanks! I'll email you within 2 business days.</b>
+      <b>Thanks! I'll reach out within 1 business day to set up a quick chat, then your mockup follows within 48 hours.</b>
     </div>
   </form>
 </div></section>
@@ -443,7 +480,7 @@ const FORM_URL='https://formspree.io/f/mbgyloqa';
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const er=document.getElementById('er'),sb=document.getElementById('sb'),dn=document.getElementById('dn');
-  if(!v('biz')||!v('nm')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('ct'))){er.textContent='Please add your business name, your name, and a valid email so I can send your results.';return}
+  if(!v('biz')||!v('nm')||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('ct'))){er.textContent='Please add your business name, your name, and a valid email so I can reach you.';return}
   er.textContent='';sb.disabled=true;sb.textContent='Sending…';
   const data=new URLSearchParams({business:v('biz'),name:v('nm'),email:v('ct'),website:v('url'),type:v('kind'),bugs:v('msg'),founding:document.getElementById('fnd').checked?'Yes':'No',company_site:v('hp')});
   // Where they came from (?from=poster, a referring site, or direct). Also saved to Eharia HQ; if HQ is down, Formspree still gets it.
@@ -451,7 +488,7 @@ f.addEventListener('submit',async e=>{
   const src=ss('eh_from')||ss('eh_ref')||'direct';
   if(HQ_ON)fetch(HQ+'/api/leads',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({business:v('biz'),name:v('nm'),email:v('ct'),website:v('url'),type:v('kind'),bugs:v('msg'),founding:document.getElementById('fnd').checked,source:src,hp:v('hp')})}).catch(()=>{});
   try{
-    const payload={business:v('biz'),name:v('nm'),email:v('ct'),website:v('url')||'(none given)',type:v('kind'),bugs:v('msg')||'—',founding:document.getElementById('fnd').checked?'Yes':'No',source:src,_subject:'New free check request: '+v('biz'),_gotcha:v('hp')};
+    const payload={business:v('biz'),name:v('nm'),email:v('ct'),website:v('url')||'(none given)',type:v('kind'),bugs:v('msg')||'—',founding:document.getElementById('fnd').checked?'Yes':'No',source:src,_subject:'New free mockup request: '+v('biz'),_gotcha:v('hp')};
     const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)});
     const ok=r.ok;
     if(!ok)throw new Error('Not saved');
@@ -459,9 +496,43 @@ f.addEventListener('submit',async e=>{
     sb.textContent='Request sent ✓';
     dn.classList.add('on');dn.scrollIntoView({behavior:'smooth',block:'nearest'});
   }catch(_){
-    sb.disabled=false;sb.textContent='Request my free website check';
+    sb.disabled=false;sb.textContent='Get my free mockup';
     er.innerHTML='Sorry, something went wrong sending your request. Please try again, or email me directly at <a href="mailto:'+ME.email+'?subject=Free%20website%20check" style="color:inherit;font-weight:700">'+ME.email+'</a>.';
   }
+});
+}
+</script>
+<script>
+// Free website check: runs on Eharia HQ, which only allows public web addresses and limits how often it runs.
+{
+const f=document.getElementById('ckf'),u=document.getElementById('cku'),b=document.getElementById('ckb'),er=document.getElementById('cke'),out=document.getElementById('cko');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const url=u.value.trim();
+  if(!url||!url.includes('.')){er.textContent='Type your website address, like yourbusiness.com';return}
+  er.textContent='';b.disabled=true;b.textContent='Checking…';out.classList.remove('on');
+  try{
+    const r=await fetch(HQ+'/api/check',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({url,hp:document.getElementById('ckhp').value})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||'The checker is busy. Please try again in a minute.');
+    const h=d.health,color=h==null?'#8a8580':h>=80?'#2f7a4f':h>=50?'#c28a1a':'#7D1425';
+    const bad=d.items.filter(i=>i.ok===false);
+    out.innerHTML=`<div class="ck-head">
+        <div class="ck-score" style="--p:${h??0};--c:${color}"><span>${h??'?'}<small>/100</small></span></div>
+        <div><h3 style="margin:0">${esc(d.host)}</h3><p style="color:var(--mute);margin:4px 0 0">${h==null?"We couldn't check everything automatically.":bad.length?`${bad.length} thing${bad.length>1?'s':''} could be costing you customers.`:'Your homepage looks solid.'}</p></div>
+      </div>
+      <ul class="ck-list">${d.items.map(i=>`<li class="${i.ok===false?'bad':i.ok==null?'unk':''}"><i>${i.ok===false?'✕':i.ok==null?'?':'✓'}</i><div><b>${esc(i.title)}</b><p>${esc(i.detail)}</p></div></li>`).join('')}</ul>
+      <div class="ck-cta"><b style="font:700 20px 'Playfair Display'">${bad.length?'Want these fixed?':'Want it to look even better?'}</b><span>I'll design your new homepage and send it to your phone within 48 hours. Free, and you only pay if you love it.</span><a class="btn" href="#free" id="ckgo">Get my free mockup</a></div>
+      <p class="ck-note">An automatic check of your homepage only. I'll look at everything by hand before suggesting changes.</p>`;
+    out.classList.add('on');out.scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('ckgo').addEventListener('click',()=>{
+      const w=document.getElementById('url'),m=document.getElementById('msg');
+      if(w&&!w.value)w.value=d.host;
+      if(m&&!m.value&&bad.length)m.value='From the free check: '+bad.map(i=>i.title).join('; ');
+    });
+  }catch(err){er.textContent=err.message}
+  finally{b.disabled=false;b.textContent='Check my site'}
 });
 }
 </script>
